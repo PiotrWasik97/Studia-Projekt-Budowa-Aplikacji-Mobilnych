@@ -1,0 +1,46 @@
+# Pliki lokalnych narzędzi
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+.mcp.json
+
+# Zależności
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Wygenerowane projekty natywne
+/ios/
+/android/
+
+# Zmienne środowiskowe
+.env
+.env.*
+!.env.example
+
+# Klucze i certyfikaty
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+
+# Logi i pliki tymczasowe
+*.log
+*.tsbuildinfo
+.metro-health-check*
+coverage/
+
+# Pliki systemowe
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Ustawienia edytorów
+.vscode/
+.idea/
