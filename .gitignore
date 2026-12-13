@@ -1,9 +1,3 @@
-# Pliki lokalnych narzędzi
-.claude/
-CLAUDE.md
-CLAUDE.local.md
-.mcp.json
-
 # Zależności
 node_modules/
 
