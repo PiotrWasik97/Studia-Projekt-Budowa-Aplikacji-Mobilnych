@@ -33,7 +33,7 @@ export default function ListaNawykowScreen({ navigation }: Props) {
       ListEmptyComponent={
         <View style={styles.empty}>
           <Text style={styles.emptyTitle}>Brak nawyków</Text>
-          <Text style={styles.details}>Nie masz jeszcze żadnego nawyku.</Text>
+          <Text style={styles.details}>Dodaj pierwszy nawyk przyciskiem u góry.</Text>
         </View>
       }
     />
