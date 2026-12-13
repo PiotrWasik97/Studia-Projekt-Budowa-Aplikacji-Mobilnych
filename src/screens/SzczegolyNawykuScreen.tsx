@@ -3,7 +3,8 @@ import { Alert, Button, FlatList, Pressable, StyleSheet, Text, View } from 'reac
 import { useDane } from '../context/DaneContext';
 import { RootStackParamList } from '../navigation/types';
 import { NAZWY_CZESTOTLIWOSCI } from '../utils/czestotliwosc';
-import { pokazDate } from '../utils/daty';
+import { dzisiaj, pokazDate } from '../utils/daty';
+import { obliczSerie } from '../utils/seria';
 import { powodBlokadyUsuniecia } from '../utils/walidacja';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'SzczegolyNawyku'>;
@@ -20,6 +21,8 @@ export default function SzczegolyNawykuScreen({ navigation, route }: Props) {
   const historia = wykonania
     .filter((w) => w.parentId === nawyk.id)
     .sort((a, b) => b.data.localeCompare(a.data));
+
+  const seria = obliczSerie(historia, dzisiaj());
 
   async function usun(id: string) {
     navigation.goBack();
@@ -55,6 +58,14 @@ export default function SzczegolyNawykuScreen({ navigation, route }: Props) {
           <Text style={styles.value}>{NAZWY_CZESTOTLIWOSCI[nawyk.czestotliwosc]}</Text>
           <Text style={styles.label}>Data startu</Text>
           <Text style={styles.value}>{pokazDate(nawyk.dataStartu)}</Text>
+          {nawyk.czestotliwosc === 'codziennie' && (
+            <View style={styles.streak}>
+              <Text style={styles.streakLabel}>Bieżąca seria</Text>
+              <Text style={styles.streakValue}>
+                🔥 {seria} {seria === 1 ? 'dzień' : 'dni'}
+              </Text>
+            </View>
+          )}
           <View style={styles.sectionRow}>
             <Text style={styles.section}>Historia wykonań</Text>
             <Button
@@ -116,6 +127,22 @@ const styles = StyleSheet.create({
   value: {
     marginTop: 2,
     fontSize: 18,
+  },
+  streak: {
+    marginTop: 20,
+    padding: 16,
+    borderRadius: 12,
+    backgroundColor: '#fff7ed',
+  },
+  streakLabel: {
+    fontSize: 14,
+    color: '#9a3412',
+  },
+  streakValue: {
+    marginTop: 4,
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#9a3412',
   },
   sectionRow: {
     flexDirection: 'row',
