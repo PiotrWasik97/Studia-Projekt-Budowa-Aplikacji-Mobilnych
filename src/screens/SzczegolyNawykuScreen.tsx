@@ -1,5 +1,5 @@
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { ScrollView, StyleSheet, Text } from 'react-native';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useDane } from '../context/DaneContext';
 import { RootStackParamList } from '../navigation/types';
 import { NAZWY_CZESTOTLIWOSCI } from '../utils/czestotliwosc';
@@ -7,28 +7,64 @@ import { pokazDate } from '../utils/daty';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'SzczegolyNawyku'>;
 
-export default function SzczegolyNawykuScreen({ route }: Props) {
-  const { nawyki } = useDane();
+export default function SzczegolyNawykuScreen({ navigation, route }: Props) {
+  const { nawyki, wykonania } = useDane();
   const nawyk = nawyki.find((n) => n.id === route.params.nawykId);
 
   if (!nawyk) {
     return <Text style={styles.missing}>Nie znaleziono nawyku.</Text>;
   }
 
+  // Wpisy tego nawyku, od najnowszego do najstarszego.
+  const historia = wykonania
+    .filter((w) => w.parentId === nawyk.id)
+    .sort((a, b) => b.data.localeCompare(a.data));
+
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.name}>{nawyk.nazwa}</Text>
-      <Text style={styles.label}>Częstotliwość</Text>
-      <Text style={styles.value}>{NAZWY_CZESTOTLIWOSCI[nawyk.czestotliwosc]}</Text>
-      <Text style={styles.label}>Data startu</Text>
-      <Text style={styles.value}>{pokazDate(nawyk.dataStartu)}</Text>
-    </ScrollView>
+    <FlatList
+      data={historia}
+      keyExtractor={(wykonanie) => wykonanie.id}
+      contentContainerStyle={styles.container}
+      ListHeaderComponent={
+        <View>
+          <Text style={styles.name}>{nawyk.nazwa}</Text>
+          <Text style={styles.label}>Częstotliwość</Text>
+          <Text style={styles.value}>{NAZWY_CZESTOTLIWOSCI[nawyk.czestotliwosc]}</Text>
+          <Text style={styles.label}>Data startu</Text>
+          <Text style={styles.value}>{pokazDate(nawyk.dataStartu)}</Text>
+          <Text style={styles.section}>Historia wykonań</Text>
+        </View>
+      }
+      renderItem={({ item }) => (
+        <Pressable
+          accessibilityRole="button"
+          style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
+          onPress={() => navigation.navigate('SzczegolyWykonania', { wykonanieId: item.id })}
+        >
+          <View style={styles.row}>
+            <Text style={styles.date}>{pokazDate(item.data)}</Text>
+            <Text style={item.wykonano ? styles.done : styles.notDone}>
+              {item.wykonano ? '✓ Wykonano' : '✗ Nie wykonano'}
+            </Text>
+          </View>
+          {item.notatka && (
+            <Text style={styles.note} numberOfLines={1}>
+              {item.notatka}
+            </Text>
+          )}
+        </Pressable>
+      )}
+      ListEmptyComponent={
+        <Text style={styles.empty}>Brak wpisów. Ten nawyk nie ma jeszcze historii.</Text>
+      }
+    />
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     padding: 16,
+    gap: 10,
   },
   name: {
     fontSize: 26,
@@ -42,6 +78,46 @@ const styles = StyleSheet.create({
   value: {
     marginTop: 2,
     fontSize: 18,
+  },
+  section: {
+    marginTop: 28,
+    fontSize: 20,
+    fontWeight: '600',
+  },
+  card: {
+    padding: 14,
+    borderRadius: 12,
+    backgroundColor: '#fff',
+  },
+  cardPressed: {
+    opacity: 0.6,
+  },
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  date: {
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  done: {
+    fontSize: 14,
+    color: '#15803d',
+  },
+  notDone: {
+    fontSize: 14,
+    color: '#b00020',
+  },
+  note: {
+    marginTop: 4,
+    fontSize: 14,
+    color: '#666',
+  },
+  empty: {
+    paddingVertical: 24,
+    fontSize: 16,
+    color: '#666',
+    textAlign: 'center',
   },
   missing: {
     padding: 24,

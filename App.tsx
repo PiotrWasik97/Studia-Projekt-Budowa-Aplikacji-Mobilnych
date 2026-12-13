@@ -7,6 +7,7 @@ import { RootStackParamList } from './src/navigation/types';
 import FormularzNawykuScreen from './src/screens/FormularzNawykuScreen';
 import ListaNawykowScreen from './src/screens/ListaNawykowScreen';
 import SzczegolyNawykuScreen from './src/screens/SzczegolyNawykuScreen';
+import SzczegolyWykonaniaScreen from './src/screens/SzczegolyWykonaniaScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -49,6 +50,11 @@ export default function App() {
             options={({ route }) => ({
               title: route.params.nawykId ? 'Edytuj nawyk' : 'Nowy nawyk',
             })}
+          />
+          <Stack.Screen
+            name="SzczegolyWykonania"
+            component={SzczegolyWykonaniaScreen}
+            options={{ title: 'Szczegóły wpisu' }}
           />
         </Stack.Navigator>
       </NavigationContainer>
