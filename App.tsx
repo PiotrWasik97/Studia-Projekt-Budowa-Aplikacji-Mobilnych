@@ -5,6 +5,7 @@ import { Button } from 'react-native';
 import { DaneProvider } from './src/context/DaneContext';
 import { RootStackParamList } from './src/navigation/types';
 import FormularzNawykuScreen from './src/screens/FormularzNawykuScreen';
+import FormularzWykonaniaScreen from './src/screens/FormularzWykonaniaScreen';
 import ListaNawykowScreen from './src/screens/ListaNawykowScreen';
 import SzczegolyNawykuScreen from './src/screens/SzczegolyNawykuScreen';
 import SzczegolyWykonaniaScreen from './src/screens/SzczegolyWykonaniaScreen';
@@ -54,7 +55,26 @@ export default function App() {
           <Stack.Screen
             name="SzczegolyWykonania"
             component={SzczegolyWykonaniaScreen}
-            options={{ title: 'Szczegóły wpisu' }}
+            options={({ navigation, route }) => ({
+              title: 'Szczegóły wpisu',
+              headerRight: () => (
+                <Button
+                  title="Edytuj"
+                  onPress={() =>
+                    navigation.navigate('FormularzWykonania', {
+                      wykonanieId: route.params.wykonanieId,
+                    })
+                  }
+                />
+              ),
+            })}
+          />
+          <Stack.Screen
+            name="FormularzWykonania"
+            component={FormularzWykonaniaScreen}
+            options={({ route }) => ({
+              title: route.params.wykonanieId ? 'Edytuj wpis' : 'Nowy wpis',
+            })}
           />
         </Stack.Navigator>
       </NavigationContainer>

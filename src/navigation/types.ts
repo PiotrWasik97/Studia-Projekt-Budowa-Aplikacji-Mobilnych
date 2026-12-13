@@ -4,4 +4,6 @@ export type RootStackParamList = {
   SzczegolyNawyku: { nawykId: string };
   FormularzNawyku: { nawykId?: string }; // bez nawykId: dodawanie nowego nawyku
   SzczegolyWykonania: { wykonanieId: string };
+  // wykonanieId: edycja wpisu, nawykId: nowy wpis dla tego nawyku
+  FormularzWykonania: { wykonanieId?: string; nawykId?: string };
 };

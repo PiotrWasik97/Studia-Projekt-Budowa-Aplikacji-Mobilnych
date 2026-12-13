@@ -1,5 +1,5 @@
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Button, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useDane } from '../context/DaneContext';
 import { RootStackParamList } from '../navigation/types';
 import { NAZWY_CZESTOTLIWOSCI } from '../utils/czestotliwosc';
@@ -32,7 +32,13 @@ export default function SzczegolyNawykuScreen({ navigation, route }: Props) {
           <Text style={styles.value}>{NAZWY_CZESTOTLIWOSCI[nawyk.czestotliwosc]}</Text>
           <Text style={styles.label}>Data startu</Text>
           <Text style={styles.value}>{pokazDate(nawyk.dataStartu)}</Text>
-          <Text style={styles.section}>Historia wykonań</Text>
+          <View style={styles.sectionRow}>
+            <Text style={styles.section}>Historia wykonań</Text>
+            <Button
+              title="Dodaj wpis"
+              onPress={() => navigation.navigate('FormularzWykonania', { nawykId: nawyk.id })}
+            />
+          </View>
         </View>
       }
       renderItem={({ item }) => (
@@ -79,8 +85,13 @@ const styles = StyleSheet.create({
     marginTop: 2,
     fontSize: 18,
   },
-  section: {
+  sectionRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     marginTop: 28,
+  },
+  section: {
     fontSize: 20,
     fontWeight: '600',
   },

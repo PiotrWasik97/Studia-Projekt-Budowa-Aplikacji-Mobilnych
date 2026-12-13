@@ -1,5 +1,5 @@
-import { Wykonanie } from '../types';
-import { odczytajDate, pokazDate } from './daty';
+import { Nawyk, Wykonanie } from '../types';
+import { dzisiaj, odczytajDate, pokazDate } from './daty';
 
 export const MAKS_DLUGOSC_NAZWY = 60;
 
@@ -33,6 +33,47 @@ export function walidujNawyk(
     if (najstarszyWpis && data > najstarszyWpis) {
       bledy.dataStartu = `Ten nawyk ma już wpis z dnia ${pokazDate(najstarszyWpis)}. Data startu nie może być późniejsza.`;
     }
+  }
+
+  return bledy;
+}
+
+export const MAKS_DLUGOSC_NOTATKI = 200;
+
+export type BledyWykonania = {
+  parentId?: string;
+  data?: string;
+};
+
+// Sprawdza wpis przed zapisem.
+// wykonanieId podajemy przy edycji, żeby wpis nie był porównywany sam ze sobą.
+export function walidujWykonanie(
+  parentId: string | undefined,
+  dataTekst: string,
+  nawyki: Nawyk[],
+  wykonania: Wykonanie[],
+  wykonanieId?: string,
+): BledyWykonania {
+  const bledy: BledyWykonania = {};
+
+  // BR-04: wpis musi należeć do istniejącego nawyku.
+  const nawyk = nawyki.find((n) => n.id === parentId);
+  if (!nawyk) {
+    bledy.parentId = 'Wybierz nawyk.';
+  }
+
+  const data = odczytajDate(dataTekst);
+  if (!data) {
+    bledy.data = 'Podaj istniejącą datę w formacie DD.MM.RRRR (lata 2000–2100).';
+  } else if (data > dzisiaj()) {
+    bledy.data = 'Data wpisu nie może być z przyszłości.';
+  } else if (nawyk && data < nawyk.dataStartu) {
+    bledy.data = `Ten nawyk zaczyna się ${pokazDate(nawyk.dataStartu)}. Wpis nie może być wcześniejszy.`;
+  } else if (
+    // BR-01: najwyżej jeden wpis na dzień dla jednego nawyku.
+    wykonania.some((w) => w.parentId === parentId && w.data === data && w.id !== wykonanieId)
+  ) {
+    bledy.data = `Ten nawyk ma już wpis z dnia ${pokazDate(data)}. Możesz dodać tylko jeden wpis dziennie.`;
   }
 
   return bledy;

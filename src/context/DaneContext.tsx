@@ -3,11 +3,13 @@ import { createContext, ReactNode, useContext, useEffect, useState } from 'react
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { utworzDaneDemo } from '../data/daneDemo';
 import { wczytajDane, zapiszDane } from '../storage/magazyn';
-import { DaneAplikacji, Nawyk } from '../types';
+import { DaneAplikacji, Nawyk, Wykonanie } from '../types';
 
 type DaneContextValue = DaneAplikacji & {
   dodajNawyk: (nawyk: Omit<Nawyk, 'id'>) => Promise<void>;
   edytujNawyk: (nawyk: Nawyk) => Promise<void>;
+  dodajWykonanie: (wykonanie: Omit<Wykonanie, 'id'>) => Promise<void>;
+  edytujWykonanie: (wykonanie: Wykonanie) => Promise<void>;
 };
 
 const DaneContext = createContext<DaneContextValue | null>(null);
@@ -74,8 +76,31 @@ export function DaneProvider({ children }: { children: ReactNode }) {
     });
   }
 
+  async function dodajWykonanie(wykonanie: Omit<Wykonanie, 'id'>) {
+    await zapisz({
+      nawyki,
+      wykonania: [...wykonania, { id: randomUUID(), ...wykonanie }],
+    });
+  }
+
+  async function edytujWykonanie(wykonanie: Wykonanie) {
+    await zapisz({
+      nawyki,
+      wykonania: wykonania.map((w) => (w.id === wykonanie.id ? wykonanie : w)),
+    });
+  }
+
   return (
-    <DaneContext.Provider value={{ nawyki, wykonania, dodajNawyk, edytujNawyk }}>
+    <DaneContext.Provider
+      value={{
+        nawyki,
+        wykonania,
+        dodajNawyk,
+        edytujNawyk,
+        dodajWykonanie,
+        edytujWykonanie,
+      }}
+    >
       {children}
     </DaneContext.Provider>
   );
