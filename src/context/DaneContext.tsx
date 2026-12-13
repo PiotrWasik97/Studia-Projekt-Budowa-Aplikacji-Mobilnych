@@ -2,6 +2,7 @@ import { randomUUID } from 'expo-crypto';
 import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { utworzDaneDemo } from '../data/daneDemo';
+import { KOLORY } from '../kolory';
 import { wczytajDane, zapiszDane } from '../storage/magazyn';
 import { DaneAplikacji, Nawyk, Wykonanie } from '../types';
 import { powodBlokadyUsuniecia } from '../utils/walidacja';
@@ -140,7 +141,7 @@ const styles = StyleSheet.create({
   },
   error: {
     fontSize: 16,
-    color: '#b00020',
+    color: KOLORY.blad,
     textAlign: 'center',
   },
 });

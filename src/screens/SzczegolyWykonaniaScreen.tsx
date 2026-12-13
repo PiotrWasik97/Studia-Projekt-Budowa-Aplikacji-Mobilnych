@@ -1,6 +1,7 @@
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { Alert, Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 import { useDane } from '../context/DaneContext';
+import { KOLORY } from '../kolory';
 import { RootStackParamList } from '../navigation/types';
 import { pokazDate } from '../utils/daty';
 
@@ -62,7 +63,7 @@ const styles = StyleSheet.create({
   label: {
     marginTop: 16,
     fontSize: 14,
-    color: '#666',
+    color: KOLORY.tekstDrugorzedny,
   },
   value: {
     marginTop: 2,
@@ -73,11 +74,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 14,
     borderWidth: 1,
-    borderColor: '#b00020',
+    borderColor: KOLORY.blad,
     borderRadius: 10,
   },
   deleteText: {
-    color: '#b00020',
+    color: KOLORY.blad,
     fontSize: 16,
     fontWeight: '600',
   },

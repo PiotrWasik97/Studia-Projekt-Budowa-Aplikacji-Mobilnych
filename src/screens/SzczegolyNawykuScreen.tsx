@@ -1,6 +1,7 @@
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { Alert, Button, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useDane } from '../context/DaneContext';
+import { KOLORY } from '../kolory';
 import { RootStackParamList } from '../navigation/types';
 import { NAZWY_CZESTOTLIWOSCI } from '../utils/czestotliwosc';
 import { dzisiaj, pokazDate } from '../utils/daty';
@@ -69,6 +70,7 @@ export default function SzczegolyNawykuScreen({ navigation, route }: Props) {
           <View style={styles.sectionRow}>
             <Text style={styles.section}>Historia wykonań</Text>
             <Button
+              color={KOLORY.glowny}
               title="Dodaj wpis"
               onPress={() => navigation.navigate('FormularzWykonania', { nawykId: nawyk.id })}
             />
@@ -122,7 +124,7 @@ const styles = StyleSheet.create({
   label: {
     marginTop: 16,
     fontSize: 14,
-    color: '#666',
+    color: KOLORY.tekstDrugorzedny,
   },
   value: {
     marginTop: 2,
@@ -132,17 +134,17 @@ const styles = StyleSheet.create({
     marginTop: 20,
     padding: 16,
     borderRadius: 12,
-    backgroundColor: '#fff7ed',
+    backgroundColor: KOLORY.seriaTlo,
   },
   streakLabel: {
     fontSize: 14,
-    color: '#9a3412',
+    color: KOLORY.seria,
   },
   streakValue: {
     marginTop: 4,
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#9a3412',
+    color: KOLORY.seria,
   },
   sectionRow: {
     flexDirection: 'row',
@@ -157,7 +159,7 @@ const styles = StyleSheet.create({
   card: {
     padding: 14,
     borderRadius: 12,
-    backgroundColor: '#fff',
+    backgroundColor: KOLORY.powierzchnia,
   },
   cardPressed: {
     opacity: 0.6,
@@ -172,21 +174,21 @@ const styles = StyleSheet.create({
   },
   done: {
     fontSize: 14,
-    color: '#15803d',
+    color: KOLORY.sukces,
   },
   notDone: {
     fontSize: 14,
-    color: '#b00020',
+    color: KOLORY.blad,
   },
   note: {
     marginTop: 4,
     fontSize: 14,
-    color: '#666',
+    color: KOLORY.tekstDrugorzedny,
   },
   empty: {
     paddingVertical: 24,
     fontSize: 16,
-    color: '#666',
+    color: KOLORY.tekstDrugorzedny,
     textAlign: 'center',
   },
   deleteButton: {
@@ -194,11 +196,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 14,
     borderWidth: 1,
-    borderColor: '#b00020',
+    borderColor: KOLORY.blad,
     borderRadius: 10,
   },
   deleteText: {
-    color: '#b00020',
+    color: KOLORY.blad,
     fontSize: 16,
     fontWeight: '600',
   },

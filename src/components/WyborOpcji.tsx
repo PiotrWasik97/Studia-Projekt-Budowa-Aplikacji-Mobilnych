@@ -1,4 +1,5 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { KOLORY } from '../kolory';
 
 type Props<T> = {
   etykieta: string;
@@ -46,7 +47,7 @@ const styles = StyleSheet.create({
   label: {
     marginBottom: 6,
     fontSize: 13,
-    color: '#666',
+    color: KOLORY.tekstDrugorzedny,
   },
   row: {
     gap: 8,
@@ -55,16 +56,16 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderWidth: 1,
-    borderColor: '#ccc',
+    borderColor: KOLORY.ramka,
     borderRadius: 10,
-    backgroundColor: '#fff',
+    backgroundColor: KOLORY.powierzchnia,
   },
   optionSelected: {
-    borderColor: '#2563eb',
-    backgroundColor: '#2563eb',
+    borderColor: KOLORY.glowny,
+    backgroundColor: KOLORY.glowny,
   },
   textSelected: {
-    color: '#fff',
+    color: KOLORY.powierzchnia,
     fontWeight: '600',
   },
 });

@@ -4,6 +4,7 @@ import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import PoleSzukania from "../components/PoleSzukania";
 import WyborOpcji from "../components/WyborOpcji";
 import { useDane } from "../context/DaneContext";
+import { KOLORY } from "../kolory";
 import { RootStackParamList } from "../navigation/types";
 import { Czestotliwosc } from "../types";
 import { NAZWY_CZESTOTLIWOSCI } from "../utils/czestotliwosc";
@@ -124,17 +125,17 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     padding: 14,
     borderRadius: 12,
-    backgroundColor: "#dbeafe",
+    backgroundColor: KOLORY.glownyJasny,
   },
   linkText: {
     fontSize: 16,
     fontWeight: "600",
-    color: "#1d4ed8",
+    color: KOLORY.glownyCiemny,
   },
   card: {
     padding: 16,
     borderRadius: 12,
-    backgroundColor: "#fff",
+    backgroundColor: KOLORY.powierzchnia,
   },
   cardPressed: {
     opacity: 0.6,
@@ -146,7 +147,7 @@ const styles = StyleSheet.create({
   details: {
     marginTop: 4,
     fontSize: 14,
-    color: "#666",
+    color: KOLORY.tekstDrugorzedny,
   },
   empty: {
     flex: 1,

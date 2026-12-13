@@ -2,6 +2,7 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useDane } from '../context/DaneContext';
+import { KOLORY } from '../kolory';
 import { RootStackParamList } from '../navigation/types';
 import { Czestotliwosc } from '../types';
 import { NAZWY_CZESTOTLIWOSCI } from '../utils/czestotliwosc';
@@ -71,7 +72,7 @@ export default function FormularzNawykuScreen({ navigation, route }: Props) {
         value={nazwa}
         onChangeText={setNazwa}
         placeholder="np. Spacer"
-        placeholderTextColor="#999"
+        placeholderTextColor={KOLORY.podpowiedz}
       />
       {bledy.nazwa && <Text style={styles.error}>{bledy.nazwa}</Text>}
 
@@ -102,7 +103,7 @@ export default function FormularzNawykuScreen({ navigation, route }: Props) {
         value={dataStartu}
         onChangeText={setDataStartu}
         placeholder="DD.MM.RRRR"
-        placeholderTextColor="#999"
+        placeholderTextColor={KOLORY.podpowiedz}
         keyboardType="numbers-and-punctuation"
       />
       {bledy.dataStartu && <Text style={styles.error}>{bledy.dataStartu}</Text>}
@@ -130,23 +131,23 @@ const styles = StyleSheet.create({
     marginTop: 16,
     marginBottom: 6,
     fontSize: 14,
-    color: '#666',
+    color: KOLORY.tekstDrugorzedny,
   },
   input: {
     padding: 14,
     borderWidth: 1,
-    borderColor: '#ccc',
+    borderColor: KOLORY.ramka,
     borderRadius: 10,
-    backgroundColor: '#fff',
+    backgroundColor: KOLORY.powierzchnia,
     fontSize: 16,
   },
   inputError: {
-    borderColor: '#b00020',
+    borderColor: KOLORY.blad,
   },
   error: {
     marginTop: 6,
     fontSize: 14,
-    color: '#b00020',
+    color: KOLORY.blad,
   },
   options: {
     flexDirection: 'row',
@@ -157,16 +158,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 12,
     borderWidth: 1,
-    borderColor: '#ccc',
+    borderColor: KOLORY.ramka,
     borderRadius: 10,
-    backgroundColor: '#fff',
+    backgroundColor: KOLORY.powierzchnia,
   },
   optionSelected: {
-    borderColor: '#2563eb',
-    backgroundColor: '#2563eb',
+    borderColor: KOLORY.glowny,
+    backgroundColor: KOLORY.glowny,
   },
   optionTextSelected: {
-    color: '#fff',
+    color: KOLORY.powierzchnia,
     fontWeight: '600',
   },
   button: {
@@ -174,13 +175,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 16,
     borderRadius: 10,
-    backgroundColor: '#2563eb',
+    backgroundColor: KOLORY.glowny,
   },
   buttonPressed: {
     opacity: 0.6,
   },
   buttonText: {
-    color: '#fff',
+    color: KOLORY.powierzchnia,
     fontSize: 16,
     fontWeight: '600',
   },

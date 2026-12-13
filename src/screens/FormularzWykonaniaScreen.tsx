@@ -2,6 +2,7 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { useDane } from '../context/DaneContext';
+import { KOLORY } from '../kolory';
 import { RootStackParamList } from '../navigation/types';
 import { dzisiaj, odczytajDate, pokazDate } from '../utils/daty';
 import { BledyWykonania, MAKS_DLUGOSC_NOTATKI, walidujWykonanie } from '../utils/walidacja';
@@ -87,7 +88,7 @@ export default function FormularzWykonaniaScreen({ navigation, route }: Props) {
         value={data}
         onChangeText={setData}
         placeholder="DD.MM.RRRR"
-        placeholderTextColor="#999"
+        placeholderTextColor={KOLORY.podpowiedz}
         keyboardType="numbers-and-punctuation"
       />
       {bledy.data && <Text style={styles.error}>{bledy.data}</Text>}
@@ -104,7 +105,7 @@ export default function FormularzWykonaniaScreen({ navigation, route }: Props) {
         value={notatka}
         onChangeText={setNotatka}
         placeholder="np. 30 minut w parku"
-        placeholderTextColor="#999"
+        placeholderTextColor={KOLORY.podpowiedz}
         maxLength={MAKS_DLUGOSC_NOTATKI}
         multiline
       />
@@ -132,18 +133,18 @@ const styles = StyleSheet.create({
     marginTop: 16,
     marginBottom: 6,
     fontSize: 14,
-    color: '#666',
+    color: KOLORY.tekstDrugorzedny,
   },
   input: {
     padding: 14,
     borderWidth: 1,
-    borderColor: '#ccc',
+    borderColor: KOLORY.ramka,
     borderRadius: 10,
-    backgroundColor: '#fff',
+    backgroundColor: KOLORY.powierzchnia,
     fontSize: 16,
   },
   inputError: {
-    borderColor: '#b00020',
+    borderColor: KOLORY.blad,
   },
   note: {
     minHeight: 90,
@@ -152,7 +153,7 @@ const styles = StyleSheet.create({
   error: {
     marginTop: 6,
     fontSize: 14,
-    color: '#b00020',
+    color: KOLORY.blad,
   },
   options: {
     flexDirection: 'row',
@@ -163,16 +164,16 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 10,
     borderWidth: 1,
-    borderColor: '#ccc',
+    borderColor: KOLORY.ramka,
     borderRadius: 10,
-    backgroundColor: '#fff',
+    backgroundColor: KOLORY.powierzchnia,
   },
   optionSelected: {
-    borderColor: '#2563eb',
-    backgroundColor: '#2563eb',
+    borderColor: KOLORY.glowny,
+    backgroundColor: KOLORY.glowny,
   },
   optionTextSelected: {
-    color: '#fff',
+    color: KOLORY.powierzchnia,
     fontWeight: '600',
   },
   switchRow: {
@@ -189,13 +190,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 16,
     borderRadius: 10,
-    backgroundColor: '#2563eb',
+    backgroundColor: KOLORY.glowny,
   },
   buttonPressed: {
     opacity: 0.6,
   },
   buttonText: {
-    color: '#fff',
+    color: KOLORY.powierzchnia,
     fontSize: 16,
     fontWeight: '600',
   },
