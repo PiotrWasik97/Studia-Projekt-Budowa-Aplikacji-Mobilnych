@@ -7,6 +7,7 @@ import { RootStackParamList } from './src/navigation/types';
 import FormularzNawykuScreen from './src/screens/FormularzNawykuScreen';
 import FormularzWykonaniaScreen from './src/screens/FormularzWykonaniaScreen';
 import ListaNawykowScreen from './src/screens/ListaNawykowScreen';
+import ListaWykonanScreen from './src/screens/ListaWykonanScreen';
 import SzczegolyNawykuScreen from './src/screens/SzczegolyNawykuScreen';
 import SzczegolyWykonaniaScreen from './src/screens/SzczegolyWykonaniaScreen';
 
@@ -74,6 +75,19 @@ export default function App() {
             component={FormularzWykonaniaScreen}
             options={({ route }) => ({
               title: route.params.wykonanieId ? 'Edytuj wpis' : 'Nowy wpis',
+            })}
+          />
+          <Stack.Screen
+            name="ListaWykonan"
+            component={ListaWykonanScreen}
+            options={({ navigation }) => ({
+              title: 'Wszystkie wpisy',
+              headerRight: () => (
+                <Button
+                  title="Dodaj"
+                  onPress={() => navigation.navigate('FormularzWykonania', {})}
+                />
+              ),
             })}
           />
         </Stack.Navigator>
