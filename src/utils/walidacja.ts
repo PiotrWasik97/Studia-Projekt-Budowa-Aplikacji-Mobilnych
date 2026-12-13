@@ -78,3 +78,13 @@ export function walidujWykonanie(
 
   return bledy;
 }
+
+// BR-04: nawyku z wpisami nie można usunąć.
+// Zwraca powód blokady albo null, jeśli usunięcie jest dozwolone.
+export function powodBlokadyUsuniecia(nawykId: string, wykonania: Wykonanie[]): string | null {
+  const liczbaWpisow = wykonania.filter((w) => w.parentId === nawykId).length;
+  if (liczbaWpisow === 0) {
+    return null;
+  }
+  return `Ten nawyk ma powiązane wpisy (liczba: ${liczbaWpisow}). Najpierw usuń je z historii wykonań.`;
+}

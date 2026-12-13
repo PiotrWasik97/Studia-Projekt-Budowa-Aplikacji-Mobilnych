@@ -1,18 +1,34 @@
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { ScrollView, StyleSheet, Text } from 'react-native';
+import { Alert, Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 import { useDane } from '../context/DaneContext';
 import { RootStackParamList } from '../navigation/types';
 import { pokazDate } from '../utils/daty';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'SzczegolyWykonania'>;
 
-export default function SzczegolyWykonaniaScreen({ route }: Props) {
-  const { nawyki, wykonania } = useDane();
+export default function SzczegolyWykonaniaScreen({ navigation, route }: Props) {
+  const { nawyki, wykonania, usunWykonanie } = useDane();
   const wykonanie = wykonania.find((w) => w.id === route.params.wykonanieId);
   const nawyk = nawyki.find((n) => n.id === wykonanie?.parentId);
 
   if (!wykonanie || !nawyk) {
     return <Text style={styles.missing}>Nie znaleziono wpisu.</Text>;
+  }
+
+  async function usun(id: string) {
+    navigation.goBack();
+    try {
+      await usunWykonanie(id);
+    } catch {
+      Alert.alert('Błąd', 'Nie udało się usunąć wpisu. Spróbuj ponownie.');
+    }
+  }
+
+  function zapytajOUsuniecie(id: string, data: string) {
+    Alert.alert('Usunąć wpis?', `Wpis z dnia ${pokazDate(data)} zostanie trwale usunięty.`, [
+      { text: 'Anuluj', style: 'cancel' },
+      { text: 'Usuń', style: 'destructive', onPress: () => usun(id) },
+    ]);
   }
 
   return (
@@ -24,6 +40,13 @@ export default function SzczegolyWykonaniaScreen({ route }: Props) {
       <Text style={styles.value}>{wykonanie.wykonano ? 'Tak' : 'Nie'}</Text>
       <Text style={styles.label}>Notatka</Text>
       <Text style={styles.value}>{wykonanie.notatka || 'Brak notatki'}</Text>
+      <Pressable
+        accessibilityRole="button"
+        style={({ pressed }) => [styles.deleteButton, pressed && styles.deletePressed]}
+        onPress={() => zapytajOUsuniecie(wykonanie.id, wykonanie.data)}
+      >
+        <Text style={styles.deleteText}>Usuń wpis</Text>
+      </Pressable>
     </ScrollView>
   );
 }
@@ -44,6 +67,22 @@ const styles = StyleSheet.create({
   value: {
     marginTop: 2,
     fontSize: 18,
+  },
+  deleteButton: {
+    marginTop: 32,
+    alignItems: 'center',
+    padding: 14,
+    borderWidth: 1,
+    borderColor: '#b00020',
+    borderRadius: 10,
+  },
+  deleteText: {
+    color: '#b00020',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  deletePressed: {
+    opacity: 0.6,
   },
   missing: {
     padding: 24,

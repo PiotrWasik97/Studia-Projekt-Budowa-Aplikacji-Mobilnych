@@ -4,12 +4,15 @@ import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { utworzDaneDemo } from '../data/daneDemo';
 import { wczytajDane, zapiszDane } from '../storage/magazyn';
 import { DaneAplikacji, Nawyk, Wykonanie } from '../types';
+import { powodBlokadyUsuniecia } from '../utils/walidacja';
 
 type DaneContextValue = DaneAplikacji & {
   dodajNawyk: (nawyk: Omit<Nawyk, 'id'>) => Promise<void>;
   edytujNawyk: (nawyk: Nawyk) => Promise<void>;
+  usunNawyk: (id: string) => Promise<void>;
   dodajWykonanie: (wykonanie: Omit<Wykonanie, 'id'>) => Promise<void>;
   edytujWykonanie: (wykonanie: Wykonanie) => Promise<void>;
+  usunWykonanie: (id: string) => Promise<void>;
 };
 
 const DaneContext = createContext<DaneContextValue | null>(null);
@@ -76,6 +79,14 @@ export function DaneProvider({ children }: { children: ReactNode }) {
     });
   }
 
+  async function usunNawyk(id: string) {
+    const powod = powodBlokadyUsuniecia(id, wykonania);
+    if (powod) {
+      throw new Error(powod);
+    }
+    await zapisz({ nawyki: nawyki.filter((n) => n.id !== id), wykonania });
+  }
+
   async function dodajWykonanie(wykonanie: Omit<Wykonanie, 'id'>) {
     await zapisz({
       nawyki,
@@ -90,6 +101,10 @@ export function DaneProvider({ children }: { children: ReactNode }) {
     });
   }
 
+  async function usunWykonanie(id: string) {
+    await zapisz({ nawyki, wykonania: wykonania.filter((w) => w.id !== id) });
+  }
+
   return (
     <DaneContext.Provider
       value={{
@@ -97,8 +112,10 @@ export function DaneProvider({ children }: { children: ReactNode }) {
         wykonania,
         dodajNawyk,
         edytujNawyk,
+        usunNawyk,
         dodajWykonanie,
         edytujWykonanie,
+        usunWykonanie,
       }}
     >
       {children}

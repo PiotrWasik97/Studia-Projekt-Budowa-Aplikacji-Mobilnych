@@ -1,14 +1,15 @@
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { Button, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, Button, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useDane } from '../context/DaneContext';
 import { RootStackParamList } from '../navigation/types';
 import { NAZWY_CZESTOTLIWOSCI } from '../utils/czestotliwosc';
 import { pokazDate } from '../utils/daty';
+import { powodBlokadyUsuniecia } from '../utils/walidacja';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'SzczegolyNawyku'>;
 
 export default function SzczegolyNawykuScreen({ navigation, route }: Props) {
-  const { nawyki, wykonania } = useDane();
+  const { nawyki, wykonania, usunNawyk } = useDane();
   const nawyk = nawyki.find((n) => n.id === route.params.nawykId);
 
   if (!nawyk) {
@@ -19,6 +20,28 @@ export default function SzczegolyNawykuScreen({ navigation, route }: Props) {
   const historia = wykonania
     .filter((w) => w.parentId === nawyk.id)
     .sort((a, b) => b.data.localeCompare(a.data));
+
+  async function usun(id: string) {
+    navigation.goBack();
+    try {
+      await usunNawyk(id);
+    } catch {
+      Alert.alert('Błąd', 'Nie udało się usunąć nawyku. Spróbuj ponownie.');
+    }
+  }
+
+  function zapytajOUsuniecie(id: string, nazwa: string) {
+    const powod = powodBlokadyUsuniecia(id, wykonania);
+    if (powod) {
+      Alert.alert('Nie można usunąć nawyku', powod);
+      return;
+    }
+
+    Alert.alert('Usunąć nawyk?', `Nawyk „${nazwa}” zostanie trwale usunięty.`, [
+      { text: 'Anuluj', style: 'cancel' },
+      { text: 'Usuń', style: 'destructive', onPress: () => usun(id) },
+    ]);
+  }
 
   return (
     <FlatList
@@ -62,6 +85,15 @@ export default function SzczegolyNawykuScreen({ navigation, route }: Props) {
       )}
       ListEmptyComponent={
         <Text style={styles.empty}>Brak wpisów. Ten nawyk nie ma jeszcze historii.</Text>
+      }
+      ListFooterComponent={
+        <Pressable
+          accessibilityRole="button"
+          style={({ pressed }) => [styles.deleteButton, pressed && styles.cardPressed]}
+          onPress={() => zapytajOUsuniecie(nawyk.id, nawyk.nazwa)}
+        >
+          <Text style={styles.deleteText}>Usuń nawyk</Text>
+        </Pressable>
       }
     />
   );
@@ -129,6 +161,19 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#666',
     textAlign: 'center',
+  },
+  deleteButton: {
+    marginTop: 32,
+    alignItems: 'center',
+    padding: 14,
+    borderWidth: 1,
+    borderColor: '#b00020',
+    borderRadius: 10,
+  },
+  deleteText: {
+    color: '#b00020',
+    fontSize: 16,
+    fontWeight: '600',
   },
   missing: {
     padding: 24,
