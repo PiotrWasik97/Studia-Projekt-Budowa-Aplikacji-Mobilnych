@@ -1,88 +1,31 @@
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState } from 'react';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import { utworzDaneDemo } from './src/data/daneDemo';
-import { wczytajDane, zapiszDane } from './src/storage/magazyn';
-import { DaneAplikacji } from './src/types';
+import { DaneProvider } from './src/context/DaneContext';
+import { RootStackParamList } from './src/navigation/types';
+import ListaNawykowScreen from './src/screens/ListaNawykowScreen';
+import SzczegolyNawykuScreen from './src/screens/SzczegolyNawykuScreen';
+
+const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export default function App() {
-  const [dane, setDane] = useState<DaneAplikacji | null>(null);
-  const [komunikat, setKomunikat] = useState('');
-  const [blad, setBlad] = useState(false);
-
-  useEffect(() => {
-    async function przygotujDane() {
-      try {
-        const zapisane = await wczytajDane();
-        if (zapisane) {
-          setDane(zapisane);
-          setKomunikat('Dane wczytane z pamięci telefonu');
-          return;
-        }
-
-        // Pierwsze uruchomienie: zapisujemy dane demonstracyjne.
-        const demo = utworzDaneDemo();
-        await zapiszDane(demo);
-        setDane(demo);
-        setKomunikat('Utworzono dane demonstracyjne');
-      } catch {
-        setBlad(true);
-      }
-    }
-
-    przygotujDane();
-  }, []);
-
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>HabitTrack</Text>
-      <Text style={styles.subtitle}>Twój dziennik nawyków</Text>
-
-      {blad && (
-        <Text style={styles.error}>Nie udało się wczytać lub zapisać danych.</Text>
-      )}
-      {!blad && !dane && <ActivityIndicator style={styles.info} />}
-      {dane && (
-        <View style={styles.info}>
-          <Text style={styles.count}>Nawyki: {dane.nawyki.length}</Text>
-          <Text style={styles.count}>Wykonania: {dane.wykonania.length}</Text>
-          <Text style={styles.subtitle}>{komunikat}</Text>
-        </View>
-      )}
-
+    <DaneProvider>
+      <NavigationContainer>
+        <Stack.Navigator>
+          <Stack.Screen
+            name="ListaNawykow"
+            component={ListaNawykowScreen}
+            options={{ title: 'Moje nawyki' }}
+          />
+          <Stack.Screen
+            name="SzczegolyNawyku"
+            component={SzczegolyNawykuScreen}
+            options={{ title: 'Szczegóły nawyku' }}
+          />
+        </Stack.Navigator>
+      </NavigationContainer>
       <StatusBar style="auto" />
-    </View>
+    </DaneProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 24,
-  },
-  title: {
-    fontSize: 32,
-    fontWeight: 'bold',
-  },
-  subtitle: {
-    marginTop: 8,
-    fontSize: 16,
-    color: '#666',
-  },
-  info: {
-    marginTop: 32,
-    alignItems: 'center',
-  },
-  count: {
-    fontSize: 20,
-  },
-  error: {
-    marginTop: 32,
-    fontSize: 16,
-    color: '#b00020',
-    textAlign: 'center',
-  },
-});
